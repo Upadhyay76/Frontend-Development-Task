@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>She Can Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #C8566A;
+    --rose-light: #F2D6DC;
+    --rose-dark: #8E2E42;
+    --cream: #FAF6F0;
+    --warm-white: #FFFFFF;
+    --ink: #1A1210;
+    --ink-muted: #6B5B55;
+    --gold: #C9933A;
+    --surface: #F5EDE8;
+    --border: rgba(200,86,106,0.15);
+    --shadow: rgba(26,18,16,0.08);
+    --nav-bg: rgba(250,246,240,0.85);
+  }
+
+  [data-theme="dark"] {
+    --cream: #160E0B;
+    --warm-white: #1F1410;
+    --ink: #F5EDE8;
+    --ink-muted: #B89A90;
+    --surface: #2A1A15;
+    --border: rgba(200,86,106,0.25);
+    --shadow: rgba(0,0,0,0.3);
+    --nav-bg: rgba(22,14,11,0.85);
+    --rose-light: #3A1820;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    transition: background 0.4s, color 0.4s;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 5vw;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.4s, border-color 0.4s;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--rose);
+    letter-spacing: -0.01em;
+  }
+
+  .nav-logo span { font-style: italic; color: var(--gold); }
+
+  .nav-right { display: flex; align-items: center; gap: 2rem; }
+
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 400; color: var(--ink-muted);
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+
+  .dark-toggle {
+    width: 44px; height: 24px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.3s;
+  }
+  .dark-toggle::after {
+    content: '';
+    position: absolute; top: 3px; left: 3px;
+    width: 16px; height: 16px;
+    background: var(--rose);
+    border-radius: 50%;
+    transition: transform 0.3s, background 0.3s;
+  }
+  [data-theme="dark"] .dark-toggle { background: var(--rose-dark); }
+  [data-theme="dark"] .dark-toggle::after { transform: translateX(20px); background: var(--cream); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 5vw 5rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; bottom: -10%; right: -5%;
+    width: 55vw; height: 55vw;
+    background: radial-gradient(circle, var(--rose-light) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--rose);
+    margin-bottom: 1.5rem;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.7s 0.2s ease forwards;
+  }
+
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 28px; height: 1.5px; background: var(--rose);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.7s 0.4s ease forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem; font-weight: 300; line-height: 1.75;
+    color: var(--ink-muted); max-width: 440px;
+    margin-bottom: 2.5rem;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.7s 0.6s ease forwards;
+  }
+
+  .hero-cta-wrap {
+    display: flex; align-items: center; gap: 1.5rem;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.7s 0.8s ease forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: var(--rose);
+    color: #fff; font-size: 0.9rem; font-weight: 500;
+    border: none; border-radius: 50px;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+    box-shadow: 0 4px 24px rgba(200,86,106,0.35);
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover {
+    background: var(--rose-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(200,86,106,0.45);
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-primary svg { transition: transform 0.2s; }
+  .btn-primary:hover svg { transform: translateX(3px); }
+
+  .hero-stat {
+    font-size: 0.8rem; color: var(--ink-muted); font-weight: 400;
+  }
+  .hero-stat strong { font-size: 1.4rem; font-weight: 700; color: var(--ink); display: block; line-height: 1.2; }
+
+  /* ── HERO IMAGE ── */
+  .hero-visual {
+    position: relative;
+    opacity: 0; transform: translateX(30px);
+    animation: fadeLeft 0.9s 0.5s ease forwards;
+  }
+
+  .hero-visual svg { width: 100%; max-width: 480px; display: block; margin: auto; }
+
+  .hero-badge {
+    position: absolute; bottom: 2rem; left: -1.5rem;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 1rem 1.4rem;
+    box-shadow: 0 8px 32px var(--shadow);
+    display: flex; align-items: center; gap: 0.8rem;
+    animation: float 4s ease-in-out infinite;
+    transition: background 0.4s;
+  }
+
+  .badge-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--rose-light);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--rose); font-size: 1.2rem;
+    transition: background 0.4s;
+  }
+
+  .badge-label { font-size: 0.75rem; color: var(--ink-muted); }
+  .badge-label strong { display: block; font-size: 0.95rem; color: var(--ink); font-weight: 500; }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 7rem 5vw;
+    background: var(--surface);
+    transition: background 0.4s;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--rose);
+    border: 1px solid var(--border);
+    border-radius: 50px; padding: 0.3rem 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text p {
+    font-size: 1rem; font-weight: 300; line-height: 1.8;
+    color: var(--ink-muted); margin-bottom: 1.2rem;
+  }
+
+  .pillars {
+    display: flex; flex-direction: column; gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .pillar {
+    display: flex; align-items: flex-start; gap: 1rem;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.1rem 1.4rem;
+    transition: background 0.4s, transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .pillar:hover { transform: translateX(6px); box-shadow: 0 4px 20px var(--shadow); }
+
+  .pillar-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--rose-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+    transition: background 0.4s;
+  }
+
+  .pillar-body strong {
+    font-size: 0.9rem; font-weight: 500; display: block; margin-bottom: 0.2rem;
+  }
+  .pillar-body span { font-size: 0.82rem; color: var(--ink-muted); line-height: 1.5; }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── STATS STRIP ── */
+  .stats {
+    padding: 5rem 5vw;
+    display: flex; justify-content: center;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    transition: border-color 0.4s;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 1.5rem 3.5rem;
+    border-right: 1px solid var(--border);
+    transition: border-color 0.4s;
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--rose);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label { font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); letter-spacing: 0.05em; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(245,237,232,0.7);
+    padding: 4rem 5vw 2.5rem;
+    transition: background 0.4s;
+  }
+
+  [data-theme="dark"] footer { background: #0A0604; }
+
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 3rem; padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(245,237,232,0.12);
+    margin-bottom: 2rem;
+  }
+
+  .footer-brand .nav-logo { color: var(--rose-light); }
+  .footer-brand p {
+    font-size: 0.875rem; line-height: 1.7; margin-top: 1rem;
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: rgba(245,237,232,0.4);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-col ul a {
+    font-size: 0.875rem; color: rgba(245,237,232,0.65);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: var(--rose-light); }
+
+  .footer-bottom {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem;
+  }
+
+  .footer-bottom a { color: var(--rose-light); text-decoration: none; }
+
+  .social-links { display: flex; gap: 1rem; }
+  .social-links a {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(245,237,232,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(245,237,232,0.55);
+    text-decoration: none; font-size: 0.85rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .social-links a:hover { border-color: var(--rose-light); color: var(--rose-light); }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes drawCircle {
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* SVG illustration animations */
+  .anim-float { animation: float 5s ease-in-out infinite; }
+  .anim-float-slow { animation: float 7s ease-in-out 1s infinite; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 6rem; gap: 3rem; }
+    .hero-visual { order: -1; max-width: 340px; margin: 0 auto; }
+    .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .stats { flex-wrap: wrap; }
+    .stat-item { border-right: none; padding: 1rem 2rem; }
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 4vw; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 4vw 4rem; }
+    .about { padding: 5rem 4vw; }
+    .footer-inner { padding-bottom: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <div class="nav-logo">She<span>Can</span> Foundation</div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#footer">Contact</a></li>
+    </ul>
+    <button class="dark-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Empowering Women Worldwide</div>
+    <h1>Every Woman <em>Deserves</em> to Rise &amp; Thrive</h1>
+    <p class="hero-desc">She Can Foundation is a non-profit dedicated to unlocking the potential of women and girls through education, mentorship, and community support — because when she rises, we all rise.</p>
+    <div class="hero-cta-wrap">
+      <a href="#about" class="btn-primary">
+        Join Our Movement
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M3 8h10M9 4l4 4-4 4"/>
+        </svg>
+      </a>
+      <div class="hero-stat">
+        <strong>12,000+</strong>
+        lives changed
+      </div>
+    </div>
+  </div>
+
+  <!-- SVG Illustration -->
+  <div class="hero-visual">
+    <svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a woman standing confidently">
+      <defs>
+        <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F2D6DC" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#FAF6F0" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="roseGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C8566A"/>
+          <stop offset="100%" stop-color="#8E2E42"/>
+        </linearGradient>
+        <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E8B494"/>
+          <stop offset="100%" stop-color="#C98A6A"/>
+        </linearGradient>
+        <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3A2010"/>
+          <stop offset="100%" stop-color="#1A0E08"/>
+        </linearGradient>
+      </defs>
+
+      <!-- background blob -->
+      <ellipse cx="260" cy="270" rx="160" ry="175" fill="url(#bgGrad)"/>
+
+      <!-- floating circles decoration -->
+      <circle class="anim-float-slow" cx="80" cy="140" r="18" fill="#F2D6DC" opacity="0.7"/>
+      <circle class="anim-float" cx="400" cy="110" r="12" fill="#C9933A" opacity="0.4"/>
+      <circle class="anim-float-slow" cx="420" cy="360" r="24" fill="#F2D6DC" opacity="0.5"/>
+      <circle class="anim-float" cx="70" cy="350" r="10" fill="#C8566A" opacity="0.3"/>
+
+      <!-- star sparkles -->
+      <g class="anim-float" fill="#C9933A" opacity="0.8">
+        <polygon points="95,80 98,73 101,80 108,80 102,84 105,91 98,87 91,91 94,84 88,80" transform="scale(0.7) translate(50,40)"/>
+      </g>
+      <g class="anim-float-slow" fill="#C8566A" opacity="0.6">
+        <polygon points="380,60 383,53 386,60 393,60 387,64 390,71 383,67 376,71 379,64 373,60" transform="scale(0.6)"/>
+      </g>
+
+      <!-- woman figure -->
+
+      <!-- dress/body -->
+      <path d="M200 310 Q190 380 185 440 L295 440 Q290 380 280 310 Z" fill="url(#roseGrad)"/>
+      <!-- dress waist detail -->
+      <path d="M200 310 Q240 330 280 310 L275 290 Q240 305 205 290 Z" fill="#8E2E42"/>
+
+      <!-- torso -->
+      <rect x="205" y="220" width="70" height="95" rx="12" fill="url(#roseGrad)"/>
+
+      <!-- arms -->
+      <!-- left arm raised (empowerment pose) -->
+      <path d="M207 235 Q180 210 165 185 Q160 170 170 165" stroke="#E8B494" stroke-width="18" stroke-linecap="round" fill="none"/>
+      <!-- left fist -->
+      <circle cx="170" cy="158" r="14" fill="#E8B494"/>
+      <!-- right arm down -->
+      <path d="M273 240 Q290 255 295 275" stroke="#E8B494" stroke-width="18" stroke-linecap="round" fill="none"/>
+      <!-- right hand -->
+      <circle cx="297" cy="282" r="12" fill="#E8B494"/>
+
+      <!-- neck -->
+      <rect x="228" y="200" width="24" height="28" rx="8" fill="#E8B494"/>
+
+      <!-- head -->
+      <ellipse cx="240" cy="178" rx="38" ry="40" fill="#E8B494"/>
+
+      <!-- hair -->
+      <path d="M202 162 Q200 120 240 115 Q280 120 278 162 Q265 145 240 145 Q215 145 202 162 Z" fill="url(#hairGrad)"/>
+      <!-- hair flow -->
+      <path d="M202 162 Q192 185 196 210 Q200 185 210 175 Z" fill="url(#hairGrad)"/>
+      <path d="M278 162 Q285 178 282 195 Q275 180 270 170 Z" fill="url(#hairGrad)"/>
+
+      <!-- face features -->
+      <!-- eyes -->
+      <ellipse cx="227" cy="177" rx="5" ry="4.5" fill="#1A0E08"/>
+      <ellipse cx="253" cy="177" rx="5" ry="4.5" fill="#1A0E08"/>
+      <!-- eye shine -->
+      <circle cx="229" cy="175" r="1.5" fill="white"/>
+      <circle cx="255" cy="175" r="1.5" fill="white"/>
+      <!-- smile -->
+      <path d="M228 192 Q240 201 252 192" stroke="#8E2E42" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <!-- nose -->
+      <path d="M238 183 Q240 188 242 183" stroke="#C98A6A" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <!-- eyebrows -->
+      <path d="M222 170 Q228 167 233 170" stroke="#3A2010" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M248 170 Q254 167 260 170" stroke="#3A2010" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+      <!-- earring -->
+      <circle cx="203" cy="185" r="4" fill="#C9933A"/>
+      <circle cx="203" cy="192" r="3" fill="#C9933A" opacity="0.7"/>
+
+      <!-- ground shadow -->
+      <ellipse cx="240" cy="445" rx="80" ry="10" fill="#C8566A" opacity="0.1"/>
+
+      <!-- decorative arc above fist -->
+      <path d="M148 140 Q155 100 195 88" stroke="#C9933A" stroke-width="2" stroke-dasharray="4,5" stroke-linecap="round" fill="none" opacity="0.6"/>
+
+    </svg>
+
+    <!-- floating badge -->
+    <div class="hero-badge">
+      <div class="badge-icon">♀</div>
+      <div class="badge-label">
+        <span>Founded</span>
+        <strong>She Can, 2015</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<section class="stats" id="impact">
+  <div class="stat-item reveal">
+    <span class="stat-num" data-target="12000">0</span>
+    <span class="stat-label">Women Empowered</span>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-num" data-target="48">0</span>
+    <span class="stat-label">Countries Reached</span>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-num" data-target="200">0</span>
+    <span class="stat-label">Partner Organizations</span>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-num" data-target="95">0</span>
+    <span class="stat-label">% Graduate Employment</span>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-text reveal">
+      <div class="section-tag">About Us</div>
+      <h2>Building a World Where Every Girl Knows She Can</h2>
+      <p>She Can Foundation was born from a simple belief: that the greatest untapped resource in the world is the potential of women and girls who never got a fair chance to discover what they're capable of.</p>
+      <p>Through programs in education, skill-building, mental health support, and leadership training, we walk alongside women at every stage — from schoolgirls to entrepreneurs — helping them find their footing, their voice, and their power.</p>
+    </div>
+    <div class="pillars reveal">
+      <div class="pillar">
+        <div class="pillar-icon">🎓</div>
+        <div class="pillar-body">
+          <strong>Education Access</strong>
+          <span>Scholarships, learning materials, and digital literacy programs for girls in underserved communities.</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🤝</div>
+        <div class="pillar-body">
+          <strong>Mentorship &amp; Coaching</strong>
+          <span>Connecting young women with experienced leaders who've walked the same path and triumphed.</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">💼</div>
+        <div class="pillar-body">
+          <strong>Economic Independence</strong>
+          <span>Vocational training, microfinance, and entrepreneurship programs that create lasting financial freedom.</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🌱</div>
+        <div class="pillar-body">
+          <strong>Community &amp; Wellbeing</strong>
+          <span>Safe spaces, counselling, and peer networks for holistic healing and long-term resilience.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo">She<span>Can</span> Foundation</div>
+      <p>We believe in a world where every woman has the tools, support, and confidence to shape her own destiny. Together, we make that world real.</p>
+      <div class="social-links" style="margin-top:1.5rem">
+        <a href="#" aria-label="Instagram">✦</a>
+        <a href="#" aria-label="Twitter">✦</a>
+        <a href="#" aria-label="LinkedIn">✦</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#">Scholarships</a></li>
+        <li><a href="#">Mentorship</a></li>
+        <li><a href="#">Micro-Finance</a></li>
+        <li><a href="#">Leadership Camp</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Organization</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Team</a></li>
+        <li><a href="#">Annual Reports</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 She Can Foundation · Non-Profit 501(c)(3)</span>
+    <span>Made with ♥ for women everywhere</span>
+  </div>
+</footer>
+
+<script>
+  // Dark mode toggle
+  const toggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  toggle.addEventListener('click', () => {
+    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 120);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Animated counters
+  function animateCounter(el, target) {
+    const isPercentage = target <= 100 && el.closest('.stat-item').querySelector('.stat-label').textContent.includes('%');
+    let start = 0;
+    const duration = 1800;
+    const step = timestamp => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(eased * target);
+      el.textContent = current.toLocaleString() + (isPercentage ? '%' : '+');
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString() + (isPercentage ? '%' : '+');
+    };
+    requestAnimationFrame(step);
+  }
+
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        animateCounter(el, parseInt(el.dataset.target, 10));
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => counterObserver.observe(el));
+
+  // Stagger reveal on pillar hover
+  document.querySelectorAll('.pillar').forEach((p, i) => {
+    p.style.transitionDelay = `${i * 60}ms`;
+  });
+</script>
+</body>
+</html>
